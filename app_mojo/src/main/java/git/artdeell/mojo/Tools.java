@@ -787,6 +787,33 @@ public final class Tools {
         if(terminatorIndex == -1) return null;
         return input.substring(whatForStart, terminatorIndex);
     }
+      public static void copyMyMods(android.content.Context context, java.io.File gameDir) {
+        try {
+            java.io.File modsFolder = new java.io.File(gameDir, "mods");
+            if (!modsFolder.exists()) modsFolder.mkdirs();
+
+            String[] files = context.getAssets().list("my_mods");
+            if (files == null) return;
+
+            for (String fileName : files) {
+                java.io.File outFile = new java.io.File(modsFolder, fileName);
+                if (!outFile.exists()) {
+                    java.io.InputStream in = context.getAssets().open("my_mods/" + fileName);
+                    java.io.OutputStream out = new java.io.FileOutputStream(outFile);
+                    byte[] buffer = new byte[1024];
+                    int read;
+                    while ((read = in.read(buffer)) != -1) {
+                        out.write(buffer, 0, read);
+                    }
+                    in.close();
+                    out.close();
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+      }
+    
 
     public static boolean isValidString(String string) {
         return string != null && !string.isEmpty();
