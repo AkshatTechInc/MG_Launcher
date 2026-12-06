@@ -26,7 +26,7 @@
     <uses-permission android:name="android.permission.VIBRATE"/>
 
     <application
-        android:name="com.akshattechinc.mglaunch.MGApplication"
+        android:name="git.artdeell.mojo.MGApplication"
 
         android:allowBackup="true"
         android:allowNativeHeapPointerTagging="false"
